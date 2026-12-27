@@ -1157,7 +1157,7 @@ header::after {
     lastPopup = Number(localStorage.getItem('sb_review_popup_at') || 0);
   } catch(e) {}
   if (alreadyReviewed) document.getElementById('sbOpenReview').style.display = 'none';
-  if (!alreadyReviewed && Date.now() - lastPopup > 7 * 24 * 60 * 60 * 1000) {
+  if (Date.now() - lastPopup > 24 * 60 * 60 * 1000) {
     setTimeout(function(){ popup.classList.add('show'); }, 6000);
   }
 })();
