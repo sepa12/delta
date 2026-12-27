@@ -1012,7 +1012,6 @@ header::after {
     <textarea class="sb-textarea" id="sbReviewText" maxlength="300" placeholder="Escribe tu reseña… Ej: Me jaló en iPhone con Ecolab 🔥"></textarea>
     <button class="sb-review-btn" id="sbReviewSubmit" type="button">Publicar reseña</button>
     <p class="sb-review-msg" id="sbReviewMsg" role="status"></p>
-    <button class="sb-popup-later" id="sbPopupLater" type="button">Ahora no</button>
   </div>
   </div>
 </main>
@@ -1123,7 +1122,7 @@ header::after {
       body: JSON.stringify({name: name.slice(0, 40), rating: selectedRating, review: review.slice(0, 300)})
     }).then(function(r){
       if (!r.ok) throw new Error('post');
-      try { localStorage.setItem('sb_review_done', '1'); } catch(e) {}
+      try { localStorage.setItem('sb_review_done', '1'); localStorage.setItem('sb_review_popup_at', String(Date.now())); } catch(e) {}
       document.getElementById('sbReviewText').value = '';
       msgEl.textContent = '';
       hidePopup();
@@ -1146,10 +1145,6 @@ header::after {
   function hidePopup(){ popup.classList.remove('show'); }
   document.getElementById('sbOpenReview').addEventListener('click', function(){
     popup.classList.add('show');
-  });
-  document.getElementById('sbPopupLater').addEventListener('click', function(){
-    hidePopup();
-    try { localStorage.setItem('sb_review_popup_at', String(Date.now())); } catch(e) {}
   });
   var alreadyReviewed = false, lastPopup = 0;
   try {
